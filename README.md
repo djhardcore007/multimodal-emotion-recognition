@@ -1,10 +1,10 @@
-# Same Words, Different Voice
+# Same Words, Different Voice: Multimodal Emotion Recognition
 
 Code and model checkpoints for the paper **"Same Words, Different Voice: Learning Selective Modality Reliance for Multimodal Emotion Recognition"** (Denglin Jiang and Annie Wang, New York University). The paper is in [`paper/same_words_different_voice.pdf`](paper/same_words_different_voice.pdf).
 
 **Links:** [paper (PDF)](paper/same_words_different_voice.pdf) · [code on GitHub](https://github.com/djhardcore007/multimodal-emotion-recognition) · [model on Hugging Face](https://huggingface.co/florencejiang/multimodal-emotion-recognition) · [how to cite](#citation)
 
-**What this is for:** multimodal and speech emotion recognition, where a speech emotion model hears the voice and these text readers decide how far the voice should change the reading of the words. The checkpoints here take text (optionally with a described vocal delivery); they pair with any audio emotion classifier, such as emotion2vec+.
+**What this is:** a multimodal emotion recognition system for speech (voice + words → one of 53 feeling words), in which a speech emotion model hears the voice and these text readers decide how far the voice should change the reading of the words. The checkpoints here take text (optionally with a described vocal delivery); they pair with any audio emotion classifier, such as emotion2vec+.
 
 "Shut up" can be playful or angry; the voice decides. "My dad died last night" should not become good news because the speaker sounds cheerful. This repository holds the pieces the paper uses to study that decision:
 
