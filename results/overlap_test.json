@@ -1,0 +1,62 @@
+{
+ "tone_test": {
+  "n": 30,
+  "verbatim_in_training": {
+   "you've got to be kidding": 14,
+   "nice one": 5,
+   "sure, whatever you say": 21,
+   "you're unbelievable": 17,
+   "look at you": 15,
+   "get out of here": 11,
+   "I'm going to kill you": 11,
+   "seriously": 15,
+   "good for you": 11,
+   "you didn't": 12,
+   "don't you dare": 8,
+   "what is wrong with you": 24,
+   "you're killing me": 5,
+   "I can't with you": 18,
+   "what a surprise": 4,
+   "of course you did": 25
+  },
+  "inside_longer_training_line": {
+   "well done you": 21,
+   "oh here we go": 10,
+   "you're such a pain": 17,
+   "well look at that": 1,
+   "oh please": 25,
+   "way to go": 1,
+   "oh you would": 1,
+   "thanks for nothing": 7,
+   "you monster": 6,
+   "stop, just stop": 4
+  }
+ },
+ "control_test": {
+  "n": 30,
+  "verbatim_in_training": {
+   "I got into the program": 1,
+   "thank you, that means a lot to me": 5,
+   "you always do this to me": 3
+  },
+  "inside_longer_training_line": {
+   "I'm really happy for you": 13
+  }
+ },
+ "control_dev": {
+  "n": 26,
+  "verbatim_in_training": {
+   "my dad died last night": 32,
+   "I didn't get the job": 2,
+   "I got the job": 67,
+   "I'm so proud of you": 3,
+   "you never listen to me": 16
+  },
+  "inside_longer_training_line": {
+   "I miss her so much": 1,
+   "I passed the exam": 2,
+   "I don't know if I can do this": 2,
+   "you lied to me again": 1
+  }
+ }
+}

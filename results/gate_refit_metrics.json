@@ -1,0 +1,10 @@
+{
+ "train": 35756,
+ "test": 4079,
+ "goemotions_negatives": 19916,
+ "generator_rows": 19919,
+ "auc_all": 0.9711702652945773,
+ "auc_generator_only": 0.9690667275964165,
+ "acc_generator_only": 0.9000487567040468,
+ "goemotions_heldout_below_half": 0.9501972386587771
+}
