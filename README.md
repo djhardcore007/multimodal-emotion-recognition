@@ -11,15 +11,15 @@ Code and model checkpoints for the paper **"Same Words, Different Voice: Learnin
 | `checkpoints/gates/gate_first.json` | Wording gate: how much of a line's feeling its wording leaves to the voice | 86 KB |
 | `checkpoints/gates/gate_refit.json` | The gate refitted with GoEmotions comments as extra negatives (the paper's best gate) | 85 KB |
 
-Both readers are DistilRoBERTa encoders, exported to ONNX and quantised to 8 bits; they run on CPU. The gates are a 4,000-entry lexicon with logistic-regression weights, in plain JSON. The same files are on Hugging Face: <https://huggingface.co/florencejiang/same-words-different-voice>.
+Both readers are DistilRoBERTa encoders, exported to ONNX and quantised to 8 bits; they run on CPU. The gates are a 4,000-entry lexicon with logistic-regression weights, in plain JSON. The same files are on Hugging Face: <https://huggingface.co/florencejiang/multimodal-emotion-recognition>.
 
 The voice model is **not** included. The paper uses emotion2vec+ base (Ma et al., 2024); any speech emotion model that outputs the seven categories can be plugged in.
 
 ## Install
 
 ```bash
-git clone https://github.com/djhardcore007/same-words-different-voice
-cd same-words-different-voice
+git clone https://github.com/djhardcore007/multimodal-emotion-recognition
+cd multimodal-emotion-recognition
 pip install -e .
 ```
 
