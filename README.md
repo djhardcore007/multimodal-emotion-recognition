@@ -5,6 +5,11 @@
 </p>
 <p align="center"><em>The 53 feeling words the model can name: 5 families (inner ring), 7 voice categories (band) and one petal per word.</em></p>
 
+<p align="center">
+  <img src="assets/fusion_diagram.png" alt="How the voice and the words are fused: two encoders, a wording gate, and a gated voice override" width="100%">
+</p>
+<p align="center"><em>How the voice and the words are fused. The wording gate decides how much the voice may change the reading of the words: “shut up” with a laughing voice becomes <b>playful</b> (gate 0.96), while “my aunt died last night” stays <b>grieving</b> (gate 0.05).</em></p>
+
 Code and model checkpoints for the paper **"Same Words, Different Voice: Learning Selective Modality Reliance for Multimodal Emotion Recognition"** (Denglin Jiang and Annie Wang, New York University). The paper is in [`paper/same_words_different_voice.pdf`](paper/same_words_different_voice.pdf).
 
 **Links:** [paper (PDF)](paper/same_words_different_voice.pdf) · [code on GitHub](https://github.com/djhardcore007/multimodal-emotion-recognition) · [model on Hugging Face](https://huggingface.co/florencejiang/multimodal-emotion-recognition) · [how to cite](#citation)
