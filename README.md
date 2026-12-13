@@ -1,5 +1,10 @@
 # Same Words, Different Voice: Multimodal Emotion Recognition
 
+<p align="center">
+  <img src="assets/feeling_wheel.png" alt="Feeling wheel: the 53 feeling words the model can name, in 5 families and 7 voice categories" width="100%">
+</p>
+<p align="center"><em>The 53 feeling words the model can name: 5 families (inner ring), 7 voice categories (band) and one petal per word.</em></p>
+
 Code and model checkpoints for the paper **"Same Words, Different Voice: Learning Selective Modality Reliance for Multimodal Emotion Recognition"** (Denglin Jiang and Annie Wang, New York University). The paper is in [`paper/same_words_different_voice.pdf`](paper/same_words_different_voice.pdf).
 
 **Links:** [paper (PDF)](paper/same_words_different_voice.pdf) · [code on GitHub](https://github.com/djhardcore007/multimodal-emotion-recognition) · [model on Hugging Face](https://huggingface.co/florencejiang/multimodal-emotion-recognition) · [how to cite](#citation)
