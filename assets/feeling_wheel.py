@@ -114,8 +114,8 @@ CATEGORY_LABEL = {
 }
 
 INK = "#1D1B19"
-BG = "#F6EFE1"  # warm paper
-PAPER_TINT = "#FBF4E4"
+BG = "#FFFFFF"
+PAPER_TINT = "#FFFFFF"
 FONT = "Avenir Next"
 
 R_HUB, R_FAM, R_CAT, R_BASE, R_SHOULDER, R_TIP = 0.20, 0.42, 0.53, 0.535, 0.95, 1.07
@@ -329,8 +329,8 @@ def main() -> None:
         i += n
 
     # Hub.
-    ax.add_patch(Circle((0, 0), R_HUB - 0.014, fc="#FBF6EA", ec="none", zorder=4))
-    ax.add_patch(Circle((0, 0), R_HUB - 0.032, fc="none", ec="#E8DCC4", lw=1.0, zorder=4.1))
+    ax.add_patch(Circle((0, 0), R_HUB - 0.014, fc="#FFFFFF", ec="none", zorder=4))
+    ax.add_patch(Circle((0, 0), R_HUB - 0.032, fc="none", ec="#E7E2D9", lw=1.0, zorder=4.1))
     ax.text(
         0,
         0.045,
@@ -378,7 +378,7 @@ def main() -> None:
         fontfamily=FONT,
         color="#8A7F70",
     )
-    pill = dict(boxstyle="round,pad=0.55,rounding_size=0.95", fc="#FBF6EA", ec="#D9CBB0", lw=1.0)
+    pill = dict(boxstyle="round,pad=0.55,rounding_size=0.95", fc="#FFFFFF", ec="#DDD6C9", lw=1.0)
     for y, label, value in ((-1.33, "MODEL", HF_URL), (-1.42, "CODE ", GITHUB_URL)):
         ax.text(
             0,
