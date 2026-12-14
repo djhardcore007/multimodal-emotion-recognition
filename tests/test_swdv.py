@@ -62,6 +62,42 @@ def test_baseline_refuses_deliveries():
     raise AssertionError("baseline reader accepted a delivery")
 
 
+def test_read_accepts_capitalised_and_emotion2vec_keys():
+    # these keys used to be dropped silently, losing the voice
+    expected = swdv.read(MODELS, "shut up", LAUGH)
+    capitalised = swdv.read(MODELS, "shut up", {"Happy": 0.8, "Neutral": 0.2})
+    assert capitalised.word == expected.word and np.allclose(capitalised.dist, expected.dist)
+    fear = swdv.read(MODELS, "shut up", {"fear": 0.9, "neutral": 0.1})
+    fearful = swdv.read(MODELS, "shut up", {"fearful": 0.9, "neutral": 0.1})
+    assert np.allclose(fear.dist, fearful.dist)
+
+
+def test_read_takes_full_emotion2vec_output():
+    # other/unk are dropped as in categories_from_e2v; FunASR's "中文/english" labels are read
+    expected = swdv.read(MODELS, "shut up", LAUGH)
+    full = swdv.read(MODELS, "shut up", {"happy": 0.8, "neutral": 0.2, "other": 0.05, "unk": 0.05})
+    assert np.allclose(full.dist, expected.dist)
+    raw = swdv.read(MODELS, "shut up", {"开心/happy": 0.8, "中立/neutral": 0.2, "<unk>": 0.1})
+    assert np.allclose(raw.dist, expected.dist)
+
+
+def test_read_rejects_unknown_tone_keys():
+    for tone in ({"happiness": 0.8}, {"happy": 0.5, "joy": 0.5}):
+        try:
+            swdv.read(MODELS, "shut up", tone)
+        except ValueError:
+            continue
+        raise AssertionError(f"read accepted tone {tone}")
+
+
+def test_read_rejects_unknown_gate():
+    try:
+        swdv.read(MODELS, "shut up", LAUGH, gate="refitted")
+    except ValueError:
+        return
+    raise AssertionError("read accepted gate='refitted'")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
