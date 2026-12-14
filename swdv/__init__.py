@@ -23,6 +23,7 @@ from swdv.vocab import CATEGORIES, WORDS, family_of
 __all__ = ["Models", "Reading", "load", "read"]
 
 SYSTEMS = ("override", "conditioned", "late_fusion", "words")
+GATES = ("refit", "first", "none")
 
 _SELECTED = {
     "override": {"refit": 1.0, "first": 0.9, "none": 0.2},
@@ -101,13 +102,27 @@ def read(
         context: Earlier ``(speaker label, text)`` lines, oldest first.
         speaker: The label of the person being read, as it appears in ``context``.
 
+    Raises:
+        ValueError: ``system`` or ``gate`` is not one of the names above, or
+            ``tone`` has a key that is not one of :data:`swdv.vocab.CATEGORIES`
+            (keys are lower case; emotion2vec+ labels such as ``"fearful"`` go
+            through :func:`swdv.voice.categories_from_e2v` first).
+
     The defaults are the settings the paper selected on its development data:
     late fusion ``words_weight=0.75``; override trust 1.0 (refitted gate), 0.9
     (first gate), 0.2 (no gate); conditioned trust 0.8, 0.5, 0.1.
     """
     if system not in SYSTEMS:
         raise ValueError(f"system must be one of {SYSTEMS}")
+    if gate not in GATES:
+        raise ValueError(f"gate must be one of {GATES}")
     tone = dict(tone or {})
+    unknown = sorted(set(tone) - set(CATEGORIES))
+    if unknown:
+        raise ValueError(
+            f"tone has unknown categories {unknown}; expected keys from {CATEGORIES}"
+            " (for emotion2vec+ output, use swdv.voice.categories_from_e2v)"
+        )
     g: float | None = None
     lead = ""
     if system == "words" or not tone:

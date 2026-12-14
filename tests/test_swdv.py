@@ -62,6 +62,24 @@ def test_baseline_refuses_deliveries():
     raise AssertionError("baseline reader accepted a delivery")
 
 
+def test_read_rejects_unknown_tone_keys():
+    # a misspelled or capitalised key used to be dropped silently, losing the voice
+    for tone in ({"Happy": 0.8, "neutral": 0.2}, {"fearful": 0.9}):
+        try:
+            swdv.read(MODELS, "shut up", tone)
+        except ValueError:
+            continue
+        raise AssertionError(f"read accepted tone {tone}")
+
+
+def test_read_rejects_unknown_gate():
+    try:
+        swdv.read(MODELS, "shut up", LAUGH, gate="refitted")
+    except ValueError:
+        return
+    raise AssertionError("read accepted gate='refitted'")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
