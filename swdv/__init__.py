@@ -18,12 +18,16 @@ import numpy as np
 from swdv import fusion
 from swdv.gate import WordingGate
 from swdv.reader import Reader, load_reader
+from swdv.voice import E2V_TO_CATEGORY
 from swdv.vocab import CATEGORIES, WORDS, family_of
 
 __all__ = ["Models", "Reading", "load", "read"]
 
 SYSTEMS = ("override", "conditioned", "late_fusion", "words")
 GATES = ("refit", "first", "none")
+
+_TONE_KEYS = {**{c: c for c in CATEGORIES}, **E2V_TO_CATEGORY}
+"""Accepted tone keys (lower-cased) → category: the seven categories and emotion2vec+'s labels."""
 
 _SELECTED = {
     "override": {"refit": 1.0, "first": 0.9, "none": 0.2},
@@ -72,6 +76,24 @@ def load(checkpoints: str | Path = "checkpoints", *, verify: bool = True) -> Mod
     )
 
 
+def _categories(tone: Mapping[str, float] | None) -> dict[str, float]:
+    """``tone`` keyed by category: keys lower-cased, emotion2vec+ labels mapped, repeats added."""
+    out: dict[str, float] = {}
+    unknown = []
+    for key, p in (tone or {}).items():
+        cat = _TONE_KEYS.get(str(key).strip().lower())
+        if cat is None:
+            unknown.append(key)
+        else:
+            out[cat] = out.get(cat, 0.0) + float(p)
+    if unknown:
+        raise ValueError(
+            f"tone has unknown categories {unknown}; expected keys from {CATEGORIES}"
+            " (for full emotion2vec+ output, use swdv.voice.categories_from_e2v)"
+        )
+    return out
+
+
 def read(
     models: Models,
     text: str,
@@ -90,7 +112,10 @@ def read(
         models: From :func:`load`.
         text: The words.
         tone: The voice model's probabilities over :data:`swdv.vocab.CATEGORIES`
-            (any positive scale). ``None`` or empty reads the words alone.
+            (any positive scale). Keys are case-insensitive, and emotion2vec+'s
+            labels (``"fearful"``, ``"surprised"``, ``"disgusted"``) are taken as
+            their categories; keys naming the same category are added.
+            ``None`` or empty reads the words alone.
         system: ``"override"`` (gated voice override on the conditioned reader's
             untagged read), ``"conditioned"`` (gated delivery-conditioned read),
             ``"late_fusion"`` (baseline reader, no gate) or ``"words"`` (baseline
@@ -103,10 +128,8 @@ def read(
         speaker: The label of the person being read, as it appears in ``context``.
 
     Raises:
-        ValueError: ``system`` or ``gate`` is not one of the names above, or
-            ``tone`` has a key that is not one of :data:`swdv.vocab.CATEGORIES`
-            (keys are lower case; emotion2vec+ labels such as ``"fearful"`` go
-            through :func:`swdv.voice.categories_from_e2v` first).
+        ValueError: ``system`` or ``gate`` is not one of the names above, or a
+            ``tone`` key is neither a category nor an emotion2vec+ label.
 
     The defaults are the settings the paper selected on its development data:
     late fusion ``words_weight=0.75``; override trust 1.0 (refitted gate), 0.9
@@ -116,13 +139,7 @@ def read(
         raise ValueError(f"system must be one of {SYSTEMS}")
     if gate not in GATES:
         raise ValueError(f"gate must be one of {GATES}")
-    tone = dict(tone or {})
-    unknown = sorted(set(tone) - set(CATEGORIES))
-    if unknown:
-        raise ValueError(
-            f"tone has unknown categories {unknown}; expected keys from {CATEGORIES}"
-            " (for emotion2vec+ output, use swdv.voice.categories_from_e2v)"
-        )
+    tone = _categories(tone)
     g: float | None = None
     lead = ""
     if system == "words" or not tone:

@@ -62,9 +62,18 @@ def test_baseline_refuses_deliveries():
     raise AssertionError("baseline reader accepted a delivery")
 
 
+def test_read_accepts_capitalised_and_emotion2vec_keys():
+    # these keys used to be dropped silently, losing the voice
+    expected = swdv.read(MODELS, "shut up", LAUGH)
+    capitalised = swdv.read(MODELS, "shut up", {"Happy": 0.8, "Neutral": 0.2})
+    assert capitalised.word == expected.word and np.allclose(capitalised.dist, expected.dist)
+    fear = swdv.read(MODELS, "shut up", {"fear": 0.9, "neutral": 0.1})
+    fearful = swdv.read(MODELS, "shut up", {"fearful": 0.9, "neutral": 0.1})
+    assert np.allclose(fear.dist, fearful.dist)
+
+
 def test_read_rejects_unknown_tone_keys():
-    # a misspelled or capitalised key used to be dropped silently, losing the voice
-    for tone in ({"Happy": 0.8, "neutral": 0.2}, {"fearful": 0.9}):
+    for tone in ({"happiness": 0.8}, {"happy": 0.5, "other": 0.5}):
         try:
             swdv.read(MODELS, "shut up", tone)
         except ValueError:
