@@ -72,8 +72,17 @@ def test_read_accepts_capitalised_and_emotion2vec_keys():
     assert np.allclose(fear.dist, fearful.dist)
 
 
+def test_read_takes_full_emotion2vec_output():
+    # other/unk are dropped as in categories_from_e2v; FunASR's "中文/english" labels are read
+    expected = swdv.read(MODELS, "shut up", LAUGH)
+    full = swdv.read(MODELS, "shut up", {"happy": 0.8, "neutral": 0.2, "other": 0.05, "unk": 0.05})
+    assert np.allclose(full.dist, expected.dist)
+    raw = swdv.read(MODELS, "shut up", {"开心/happy": 0.8, "中立/neutral": 0.2, "<unk>": 0.1})
+    assert np.allclose(raw.dist, expected.dist)
+
+
 def test_read_rejects_unknown_tone_keys():
-    for tone in ({"happiness": 0.8}, {"happy": 0.5, "other": 0.5}):
+    for tone in ({"happiness": 0.8}, {"happy": 0.5, "joy": 0.5}):
         try:
             swdv.read(MODELS, "shut up", tone)
         except ValueError:

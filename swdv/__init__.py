@@ -18,8 +18,8 @@ import numpy as np
 from swdv import fusion
 from swdv.gate import WordingGate
 from swdv.reader import Reader, load_reader
-from swdv.voice import E2V_TO_CATEGORY
 from swdv.vocab import CATEGORIES, WORDS, family_of
+from swdv.voice import E2V_CLASSES, E2V_TO_CATEGORY
 
 __all__ = ["Models", "Reading", "load", "read"]
 
@@ -28,6 +28,9 @@ GATES = ("refit", "first", "none")
 
 _TONE_KEYS = {**{c: c for c in CATEGORIES}, **E2V_TO_CATEGORY}
 """Accepted tone keys (lower-cased) → category: the seven categories and emotion2vec+'s labels."""
+
+_DROPPED_KEYS = frozenset(E2V_CLASSES) - set(E2V_TO_CATEGORY)
+"""emotion2vec+ labels with no category (``other``, ``unk``): ignored, as in ``categories_from_e2v``."""
 
 _SELECTED = {
     "override": {"refit": 1.0, "first": 0.9, "none": 0.2},
@@ -77,11 +80,16 @@ def load(checkpoints: str | Path = "checkpoints", *, verify: bool = True) -> Mod
 
 
 def _categories(tone: Mapping[str, float] | None) -> dict[str, float]:
-    """``tone`` keyed by category: keys lower-cased, emotion2vec+ labels mapped, repeats added."""
+    """``tone`` keyed by category: keys lower-cased, emotion2vec+ labels mapped (``other`` and
+    ``unk`` dropped), repeats added."""
     out: dict[str, float] = {}
     unknown = []
     for key, p in (tone or {}).items():
-        cat = _TONE_KEYS.get(str(key).strip().lower())
+        # FunASR labels look like "开心/happy" or "<unk>"; keep the English half
+        name = str(key).split("/")[-1].strip().lower().strip("<>")
+        if name in _DROPPED_KEYS:
+            continue
+        cat = _TONE_KEYS.get(name)
         if cat is None:
             unknown.append(key)
         else:
@@ -113,8 +121,9 @@ def read(
         text: The words.
         tone: The voice model's probabilities over :data:`swdv.vocab.CATEGORIES`
             (any positive scale). Keys are case-insensitive, and emotion2vec+'s
-            labels (``"fearful"``, ``"surprised"``, ``"disgusted"``) are taken as
-            their categories; keys naming the same category are added.
+            labels (``"fearful"``, ``"surprised"``, ``"disgusted"``, also in FunASR's
+            ``"开心/happy"`` form) are taken as their categories; its ``"other"`` and
+            ``"unk"`` are ignored; keys naming the same category are added.
             ``None`` or empty reads the words alone.
         system: ``"override"`` (gated voice override on the conditioned reader's
             untagged read), ``"conditioned"`` (gated delivery-conditioned read),
